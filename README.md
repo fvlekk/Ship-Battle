@@ -2,20 +2,11 @@
 
 Jeu de Bataille Navale en C++ jouable dans le terminal. Le joueur humain affronte une IA dans un duel sur des grilles 10×10 avec des navires à placer et à couler.
 
-```
-                                     |__
-                                     |\/
-                                     ---
-                                     / | [
-                              !      | |||
-                            _/|     _/|-++'
-                        +  +--|    |--|--|_ |-
-                     { /|__|  |/\__|  |--- |||__/
-                    +---------------___[}-_===_.'____                 /\
-                ____`-' ||___-{]_| _[}-  |     |_[___\==--            \/   _
- __..._____--==/___]_|__|_____________________________[___\==--____,------' .7
-|                                                                      BB-61/
- \_________________________________________________________________________|
+![Une partie en cours : ma grille à gauche, celle de l'IA à droite](docs/partie.png)
+
+```bash
+git clone https://github.com/fvlekk/Ship-Battle.git && cd Ship-Battle
+make && ./main
 ```
 
 ---
@@ -90,7 +81,7 @@ make clean
 ## Architecture
 
 ```
-SHIPBATTLE/
+Ship-Battle/
 ├── main.cpp          # Point d'entrée
 ├── Makefile
 ├── include/
@@ -185,67 +176,21 @@ void ai::recordAttack(int row, int col, bool hit, bool shipSunk);
 
 ---
 
-## Déploiement & distribution
-
-Ship Battle est un jeu en console C++ — aucun serveur ni runtime externe requis.
-
-### Compilation locale (Linux / macOS / WSL)
+<details>
+<summary>Installer g++ et make, ou jouer avec Docker</summary>
 
 ```bash
-# 1. Cloner le repo
-git clone https://github.com/fvlekk/Ship-Battle.git
-cd Ship-Battle
-
-# 2. Compiler
-make
-
-# 3. Jouer
-./main
-```
-
-### Via Docker (aucun g++ requis)
-
-```dockerfile
-# Dockerfile minimal
-FROM gcc:latest
-WORKDIR /app
-COPY . .
-RUN make
-CMD ["./main"]
+sudo apt install g++ make      # Ubuntu / Debian
+xcode-select --install         # macOS
 ```
 
 ```bash
-docker build -t ship-battle .
-docker run -it ship-battle
+docker run -it --rm -v "$PWD":/app -w /app gcc:latest sh -c "make && ./main"
 ```
 
-> Le flag `-it` est obligatoire pour avoir un terminal interactif.
+</details>
 
-### Prérequis
-
-| Outil | Version minimum |
-|-------|----------------|
-| g++ | 7+ (C++11) |
-| make | 3.81+ |
-| Terminal | Support Unicode/ANSI (Linux, macOS, Windows Terminal) |
-
-Sur Ubuntu/Debian :
-```bash
-sudo apt install g++ make
-```
-
-Sur macOS :
-```bash
-xcode-select --install
-```
-
-### Nettoyer les fichiers compilés
-
-```bash
-make clean
-```
-
----
+Le compte rendu du projet est dans [`docs/rapport.txt`](docs/rapport.txt).
 
 ## Licence
 
